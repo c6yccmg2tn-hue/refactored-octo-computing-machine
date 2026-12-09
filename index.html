@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نظام إدارة المدرسة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ea;--card:#fff;--ink:#1c2b2a;--mute:#66736f;--line:#e0ddd2;--main:#1f5c55;--main-ink:#fff;--good:#2e7d4f;--warn:#b7791f;--bad:#b4442f;--tint:#e6efec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141c1b;--card:#1d2827;--ink:#e8efed;--mute:#97a8a4;--line:#2b3a38;--main:#5fb3a6;--main-ink:#0f1d1b;--good:#6cc48f;--warn:#e0b04f;--bad:#e5806b;--tint:#243533}}
+:root[data-theme="dark"]{--bg:#141c1b;--card:#1d2827;--ink:#e8efed;--mute:#97a8a4;--line:#2b3a38;--main:#5fb3a6;--main-ink:#0f1d1b;--good:#6cc48f;--warn:#e0b04f;--bad:#e5806b;--tint:#243533}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 16px}
+header b{font-size:18px}header span{color:var(--mute);font-size:14px}
+.kids{display:flex;gap:8px;margin-bottom:16px}
+.kids button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer;text-align:start}
+.kids button small{display:block;color:var(--mute);font-size:13px}
+.kids button[aria-pressed=true]{background:var(--main);color:var(--main-ink);border-color:var(--main)}
+.kids button[aria-pressed=true] small{color:inherit;opacity:.85}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.hero{background:var(--main);color:var(--main-ink);border-radius:16px;padding:20px;margin-bottom:16px}
+.hero h1{margin:0;font-size:24px;line-height:1.4}
+.hero p{margin:2px 0 14px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:rgba(255,255,255,.14);border-radius:10px;padding:10px}
+.stats b{display:block;font-size:22px;line-height:1.3}.stats small{opacity:.9;font-size:13px}
+h2{font-size:18px;margin:24px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.top{display:flex;justify-content:space-between;gap:8px}
+.top b{font-weight:500}.top span{color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--tint);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--good)}
+.bar i.m{background:var(--warn)}.bar i.l{background:var(--bad)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.tabs button{white-space:nowrap;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.log{list-style:none;margin:0;padding:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.log li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.log li:last-child{border:0}
+.dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:var(--tint)}
+.log p{margin:0}.log small{color:var(--mute)}
+.tag{font-size:12px;padding:1px 8px;border-radius:10px;margin-inline-start:6px;background:var(--tint)}
+.tag.g{color:var(--good)}.tag.w{color:var(--warn)}.tag.b{color:var(--bad)}
+footer{margin-top:28px;color:var(--mute);font-size:13px;text-align:center}
+.in{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-top:6px}
+.btn{padding:10px 16px;border:0;border-radius:10px;background:var(--main);color:var(--main-ink);font:inherit;cursor:pointer;margin-top:8px}
+.btn.s{background:var(--tint);color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.panel h3{margin:0 0 4px;font-size:16px}.g2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.code{font-weight:700;letter-spacing:2px;background:var(--tint);padding:2px 10px;border-radius:8px;direction:ltr;display:inline-block}
+.x{margin-inline-start:auto;background:none;border:0;color:var(--mute);cursor:pointer;font-size:16px}
+.msg{padding:40px 0;text-align:center;color:var(--mute)}
+.nav{display:flex;gap:6px;margin-bottom:14px}.nav button{flex:1;padding:10px;border:0;border-radius:10px;background:var(--tint);color:var(--ink);font:inherit;cursor:pointer}.nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px;line-height:1.3}.kpi small{color:var(--mute)}
+.item{display:flex;justify-content:space-between;gap:8px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.red{color:var(--bad)}.ok{color:var(--good)}.btn.d{background:var(--bad);color:#fff}
+</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<div class="wrap">
+<header><b id="sn">🎓 المدرسة</b><span id="who"></span><button class="x" id="out" hidden>خروج</button></header>
+<div id="app"><p class="msg">جارٍ التحميل…</p></div>
+</div>
+<script>
+// ضع هنا بيانات مشروعك من Supabase (Project Settings > API)
+const SUPABASE_URL="https://bbsrxadlnuherumvlqjs.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable__3Iyk3ZoK-Y0qmit2CpMrA_9NJRS2Db";
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const T={all:"الكل",att:"الحضور",hw:"الواجبات",exam:"الاختبارات",beh:"السلوك"};
+const I={att:"📅",hw:"📝",exam:"📊",beh:"⭐"};
+const C={"ح":["g","إيجابي"],"ت":["w","ملاحظة"],"س":["b","يحتاج متابعة"]};
+const $=id=>document.getElementById(id);
+let db,user,uid,admin=false,S={},sel=null,f="all",ids=[],ref,subs=[],note="",tab="dash",cfg={school:"",principal:"",year:"",cur:"ريال"},q="",conf=false;
+const cls=v=>v>=85?"":v>=70?"m":"l";
+const fmt=d=>{try{return new Date(d).toLocaleDateString("ar",{day:"numeric",month:"long"})}catch(e){return d}};
+const M=n=>Number(n||0).toLocaleString("en-US")+" "+esc(cfg.cur);
+const paid=s=>(s.pays||[]).reduce((n,p)=>n+p.a,0);
+const rem=s=>Math.max(0,(+s.fee||0)-paid(s));
+const avg=s=>{const g=s.grades||[];return g.length?Math.round(g.reduce((n,x)=>n+x.v,0)/g.length):null};
+function msg(t){$("app").innerHTML='<p class="msg">'+esc(t)+'</p>'}
+function head(){$("sn").textContent="🎓 "+(cfg.school||"المدرسة");$("who").textContent=admin?(cfg.principal?"المدير: "+cfg.principal:"لوحة الإدارة"):"بوابة أولياء الأمور"}
+function fees(s){const fee=+s.fee||0,p=paid(s),pc=fee?Math.min(100,Math.round(p/fee*100)):0;
+return`<h2>الرسوم</h2><div class="card"><div class="row"><div class="top"><b>الإجمالي</b><span>${M(fee)}</span></div></div><div class="row"><div class="top"><b>المدفوع</b><span class="ok">${M(p)}</span></div><div class="bar"><i style="width:${pc}%"></i></div></div><div class="row"><div class="top"><b>المتبقي</b><span class="${rem(s)?"red":"ok"}">${M(rem(s))}</span></div></div>
+${(s.pays||[]).map((x,i)=>`<div class="row top"><span>${fmt(x.d)}${x.n?" — "+esc(x.n):""}</span><span>${M(x.a)}${admin?` <button class="x" data-dp="${i}" aria-label="حذف">✕</button>`:""}</span></div>`).join("")}</div>`}
+function student(s){const a=avg(s),at=(s.log||[]).filter(e=>e.t=="att"),ap=at.length?Math.round(at.filter(e=>e.c!="س").length/at.length*100)+"٪":"-";
+const L=(s.log||[]).map((e,i)=>[e,i]).filter(([e])=>f=="all"||e.t==f);
+return`<section class="hero"><h1>${esc(s.name)}</h1><p>${esc(s.cls)}${s.sup?" — المشرف: "+esc(s.sup):""}</p><div class="stats"><div><b>${a==null?"-":a+"٪"}</b><small>المعدل</small></div><div><b>${ap}</b><small>الحضور</small></div><div><b>${(s.log||[]).length}</b><small>السجلات</small></div></div></section>
+${fees(s)}<h2>الدرجات</h2><div class="card">${(s.grades||[]).map((g,i)=>`<div class="row"><div class="top"><b>${esc(g.s)}</b><span>${g.v} / 100${admin?` <button class="x" data-dg="${i}" aria-label="حذف">✕</button>`:""}</span></div><div class="bar"><i class="${cls(g.v)}" style="width:${g.v}%"></i></div></div>`).join("")||'<div class="row">لم تُسجَّل درجات بعد.</div>'}</div>
+<h2>سجل النشاط</h2><div class="tabs">${Object.keys(T).map(t=>`<button aria-pressed="${t==f}" data-f="${t}">${T[t]}</button>`).join("")}</div>
+<ul class="log">${L.length?L.map(([e,i])=>`<li><div class="dot">${I[e.t]||"•"}</div><div style="flex:1"><p>${esc(e.x)}<span class="tag ${C[e.c][0]}">${C[e.c][1]}</span></p><small>${fmt(e.d)}</small></div>${admin?`<button class="x" data-del="${i}" aria-label="حذف">✕</button>`:""}</li>`).join(""):"<li>لا توجد سجلات.</li>"}</ul>`}
+function forms(s){const today=new Date().toISOString().slice(0,10);return`<h2>إدارة الطالب</h2>
+<div class="panel"><h3>البيانات</h3><input class="in" id="en" value="${esc(s.name)}" placeholder="الاسم"><div class="g2"><input class="in" id="ec" value="${esc(s.cls)}" placeholder="الصف"><input class="in" id="ee" type="number" value="${+s.fee||0}" placeholder="الرسوم"></div><input class="in" id="es" value="${esc(s.sup)}" placeholder="المشرف على الطالب"><button class="btn" data-act="edit">حفظ البيانات</button></div>
+<div class="panel"><h3>رمز الربط لولي الأمر</h3><span class="code">${esc(s.code)}</span></div>
+<div class="panel"><h3>تسجيل دفعة</h3><div class="g2"><input class="in" id="pa" type="number" min="1" placeholder="المبلغ"><input class="in" id="pd" type="date" value="${today}"></div><input class="in" id="pn" placeholder="ملاحظة (اختياري)"><button class="btn" data-act="pay">حفظ الدفعة</button></div>
+<div class="panel"><h3>إضافة درجة</h3><div class="g2"><input class="in" id="gs" placeholder="المادة"><input class="in" id="gv" type="number" min="0" max="100" placeholder="الدرجة"></div><button class="btn" data-act="grade">حفظ الدرجة</button></div>
+<div class="panel"><h3>إضافة نشاط</h3><select class="in" id="lt">${Object.keys(T).slice(1).map(t=>`<option value="${t}">${T[t]}</option>`).join("")}</select><input class="in" id="lx" placeholder="التفاصيل"><select class="in" id="lc"><option value="ح">إيجابي</option><option value="ت">ملاحظة</option><option value="س">يحتاج متابعة</option></select><input class="in" id="ld" type="date" value="${today}"><button class="btn" data-act="log">حفظ النشاط</button></div>
+<div class="panel">${conf?`<h3>حذف ${esc(s.name)} نهائيًا؟</h3><button class="btn d" data-act="del">نعم، احذف</button> <button class="btn s" data-act="no">تراجع</button>`:`<button class="btn s" data-act="ask">حذف الطالب</button>`}</div>`}
+function lst(){const k=Object.keys(S).filter(i=>!q||(S[i].name+S[i].cls).includes(q));
+return k.length?k.map(i=>`<button class="item" data-k="${i}"><span>${esc(S[i].name)}<br><small style="color:var(--mute)">${esc(S[i].cls)}</small></span><span class="${rem(S[i])?"red":"ok"}">${rem(S[i])?"متبقٍ "+M(rem(S[i])):"مسدَّد"}</span></button>`).join(""):'<p class="msg">لا يوجد طلاب.</p>'}
+function dash(){const a=Object.values(S),fee=a.reduce((n,s)=>n+(+s.fee||0),0),p=a.reduce((n,s)=>n+paid(s),0),r=a.reduce((n,s)=>n+rem(s),0),av=a.map(avg).filter(x=>x!=null),
+av2=av.length?Math.round(av.reduce((n,x)=>n+x,0)/av.length)+"٪":"-",pc=fee?Math.round(p/fee*100):0;
+const top=Object.keys(S).filter(i=>rem(S[i])).sort((x,y)=>rem(S[y])-rem(S[x])).slice(0,5);
+return`<div class="kpi"><div><b>${a.length}</b><small>عدد الطلاب</small></div><div><b>${av2}</b><small>متوسط الدرجات</small></div><div><b>${M(p)}</b><small>الرسوم المدفوعة</small></div><div><b class="red">${M(r)}</b><small>المتبقي</small></div></div>
+<div class="panel"><div class="top"><b>نسبة التحصيل</b><span>${pc}٪ من ${M(fee)}</span></div><div class="bar"><i style="width:${pc}%"></i></div></div>
+<h2>أعلى المتبقيات</h2><div class="card">${top.map(i=>`<button class="item" data-k="${i}"><span>${esc(S[i].name)}</span><span class="red">${M(rem(S[i]))}</span></button>`).join("")||'<div class="row">لا توجد مبالغ متبقية.</div>'}</div>`}
+function settings(){return`<div class="panel"><h3>معلومات المدرسة</h3><input class="in" id="cs" value="${esc(cfg.school)}" placeholder="اسم المدرسة"><input class="in" id="cp" value="${esc(cfg.principal)}" placeholder="اسم المدير"><div class="g2"><input class="in" id="cy" value="${esc(cfg.year)}" placeholder="العام الدراسي"><input class="in" id="cu" value="${esc(cfg.cur)}" placeholder="العملة"></div><button class="btn" data-act="cfg">حفظ المعلومات</button>${note?`<p style="color:var(--good)">${esc(note)}</p>`:""}</div>`}
+function draw(){head();let h="";
+if(admin){h=`<div class="nav">${[["dash","لوحة التحكم"],["stu","الطلاب"],["set","الإعدادات"]].map(([k,t])=>`<button aria-pressed="${k==tab&&!sel}" data-t="${k}">${t}</button>`).join("")}</div>`;
+if(sel&&S[sel])h+=`<button class="btn s" data-back="1" style="margin:0 0 10px">رجوع للقائمة</button>`+student(S[sel])+forms(S[sel]);
+else if(tab=="dash")h+=dash();else if(tab=="set")h+=settings();
+else h+=`<div class="panel"><h3>إضافة طالب</h3><input class="in" id="nn" placeholder="اسم الطالب"><div class="g2"><input class="in" id="nc" placeholder="الصف"><input class="in" id="nf" type="number" placeholder="الرسوم"></div><button class="btn" data-act="add">إضافة طالب</button></div><input class="in" id="sq" placeholder="بحث بالاسم أو الصف" value="${esc(q)}" style="margin-bottom:8px"><div class="card" id="lst">${lst()}</div>`}
+else{const k=ids.filter(i=>S[i]);if(!sel||!S[sel])sel=k[0]||null;
+h=`<div class="kids">${k.map(i=>`<button aria-pressed="${i==sel}" data-k="${i}">${esc(S[i].name)}<small>${esc(S[i].cls)}</small></button>`).join("")}</div><div class="panel"><h3>ربط ابن أو ابنة</h3><input class="in" id="cd" placeholder="رمز الربط من المدرسة" dir="ltr"><button class="btn s" data-act="claim">ربط</button>${note?`<p style="margin:6px 0 0;color:var(--bad)">${esc(note)}</p>`:""}</div>`+(sel?student(S[sel]):'<p class="msg">أدخل رمز الربط الذي سلّمته لك المدرسة.</p>')}
+$("app").innerHTML=h}
+
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function login(m){$("app").innerHTML=`<div class="panel"><h3>تسجيل الدخول</h3><input class="in" id="em" type="email" placeholder="البريد الإلكتروني" dir="ltr" autocomplete="username"><input class="in" id="pw" type="password" placeholder="كلمة المرور" dir="ltr" autocomplete="current-password"><button class="btn" data-a2="in">دخول</button> <button class="btn s" data-a2="up">إنشاء حساب</button>${m?`<p style="color:var(--bad)">${esc(m)}</p>`:""}</div>`}
+async function auth(m){const em=$("em").value.trim(),pw=$("pw").value;if(!em||!pw)return login("أدخل البريد وكلمة المرور.");
+const r=m=="in"?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw});
+if(r.error)return login(r.error.message);
+if(!r.data.session)login("تم إنشاء الحساب. تحقق من بريدك الإلكتروني ثم سجّل الدخول.")}
+async function load(){const[a,b]=await Promise.all([sb.from("students").select("*").order("name"),sb.from("settings").select("*").eq("id",1).maybeSingle()]);
+if(a.error)return msg("تعذّر تحميل البيانات.");
+S={};(a.data||[]).forEach(x=>S[x.id]=x);ids=Object.keys(S);if(b.data)cfg={...cfg,...b.data};draw()}
+async function start(){const{data:{session}}=await sb.auth.getSession();$("out").hidden=!session;
+if(!session){admin=false;S={};sel=null;head();return login()}
+const{data:p}=await sb.from("profiles").select("role").eq("id",session.user.id).maybeSingle();
+admin=p&&p.role=="admin";await load()}
+const upd=async x=>{const r=await sb.from("students").update(x).eq("id",sel);if(r.error)throw r.error;await load()};
+async function act(a){const v=id=>($(id)?$(id).value.trim():"");note="";const s=S[sel];
+try{
+if(a=="add"){if(!v("nn"))return;const r=await sb.from("students").insert({name:v("nn"),cls:v("nc")||"-",fee:+v("nf")||0}).select().single();if(r.error)throw r.error;await load();sel=r.data.id;draw()}
+else if(a=="edit")await upd({name:v("en")||s.name,cls:v("ec"),fee:+v("ee")||0,sup:v("es")});
+else if(a=="pay"){const n=+v("pa");if(!(n>0))return;await upd({pays:[...(s.pays||[]),{a:n,d:v("pd"),n:v("pn")}]})}
+else if(a=="grade"){const n=+v("gv");if(!v("gs")||v("gv")===""||n<0||n>100)return;await upd({grades:[...(s.grades||[]).filter(g=>g.s!==v("gs")),{s:v("gs"),v:n}]})}
+else if(a=="log"){if(!v("lx"))return;await upd({log:[{t:v("lt"),x:v("lx"),c:v("lc"),d:v("ld")},...(s.log||[])].sort((p,r)=>r.d>p.d?1:-1)})}
+else if(a=="ask"){conf=true;draw()}else if(a=="no"){conf=false;draw()}
+else if(a=="del"){const r=await sb.from("students").delete().eq("id",sel);if(r.error)throw r.error;conf=false;sel=null;await load()}
+else if(a=="cfg"){const r=await sb.from("settings").update({school:v("cs"),principal:v("cp"),year:v("cy"),cur:v("cu")||"ريال"}).eq("id",1);if(r.error)throw r.error;note="تم الحفظ.";await load()}
+else if(a=="claim"){const c=v("cd").toUpperCase();if(!c)return;const r=await sb.rpc("claim_student",{c});
+if(r.error||!r.data){note="الرمز غير صحيح. تأكد منه مع المدرسة.";draw();return}await load()}
+}catch(e){note="تعذّر الحفظ. حاول مرة أخرى.";draw()}}
+document.addEventListener("input",e=>{if(e.target.id=="sq"){q=e.target.value.trim();$("lst").innerHTML=lst()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,s=S[sel];
+try{
+if(d.a2)await auth(d.a2);
+else if(b.id=="out"){await sb.auth.signOut()}
+else if(d.k){sel=d.k;f="all";conf=false;draw()}else if(d.f){f=d.f;draw()}else if(d.t){tab=d.t;sel=null;note="";draw()}
+else if(d.back){sel=null;conf=false;draw()}else if(d.act){await act(d.act)}
+else if(d.del!==undefined)await upd({log:s.log.filter((_,j)=>j!=+d.del)});
+else if(d.dg!==undefined)await upd({grades:s.grades.filter((_,j)=>j!=+d.dg)});
+else if(d.dp!==undefined)await upd({pays:s.pays.filter((_,j)=>j!=+d.dp)});
+}catch(x){}});
+if(SUPABASE_URL.includes("YOUR-PROJECT"))msg("افتح ملف index.html وضع رابط Supabase والمفتاح في أعلى الملف.");
+else{sb.auth.onAuthStateChange(()=>setTimeout(start,0));}
+</script>
+</body>
+</html>
